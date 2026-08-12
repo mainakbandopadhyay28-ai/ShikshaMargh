@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            color: #c4c6ff;
+            background-image: url(""); /* Add your background image URL here */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        .about-header {
+            background-color: black;
+            color: #ffffff;
+            padding: 100px 0;
+            text-align: center;
+            background-image: url("images/Courses.jpg"); /* Add your header background image */
+        }
+
+        .about-header h1 {
+            font-size: 85px;
+            margin: 0;
+            animation: fadeIn 4s ease-in-out;
+        }
+
+        /* About Content Section */
+        .about-content {
+            padding: 50px 0;
+        }
+
+        .about-text {
+            margin-bottom: 50px;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            animation: slideInFromLeft 1s ease-out;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            animation: fadeIn 2.5s ease-in-out;
+        }
+
+        /* Image Styling */
+        .about-images {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+        }
+
+        .about-images img {
+            width: 48%;
+            border-radius: 10px;
+            animation: fadeIn 4s ease-in-out;
+        }
+
+        /* 3D Button Style */
+        .btn-3d {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50; /* Main button color */
+            color: white; /* Text color */
+            text-align: center;
+            text-decoration: none; /* Remove underline */
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s; /* Smooth transition for 3D effect */
+            box-shadow: 0px 4px 20px 4px #2fb233c7; /* Create a shadow below the button */
+        }
+
+        .btn-3d:hover {
+            background-color: #45a049; /* Darker green on hover */
+            transform: translateY(-3px); /* Move the button up to create a 3D pressed effect */
+            box-shadow: 0 8px #388E3C; /* Increase the shadow to enhance the 3D effect */
+        }
+
+        .btn-3d:active {
+            transform: translateY(2px); /* Slightly move down on click for a pressed effect */
+            box-shadow: 0 3px #388E3C; /* Reduce the shadow to simulate pressing the button */
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInFromLeft {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes slideInFromRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .animated-text {
+            animation: fadeIn 4s ease-in-out;
+        }
+
+        .fade-in-text {
+            animation: fadeIn 4s ease-in-out;
+        }
+
+        .slide-in-left {
+            animation: slideInFromLeft 2.5s ease-out;
+        }
+
+        .slide-in-right {
+            animation: slideInFromRight 2.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="about-header">
+        <div class="container">
+            <h1 class="animated-text">Courses</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="about-content container">
+        <div class="about-text">
+            <h2 class="animated-text">Courses will launching soon</h2>
+            <p class="fade-in-text">We are a dynamic team committed to delivering top-notch services. Our mission is to provide innovative solutions that exceed our clients' expectations. We believe in the power of collaboration and strive to create an environment where creativity and productivity thrive.</p>
+        </div>
+
+        
+
+        <div class="about-text">
+            <h2 class="animated-text">Stay tune</h2>
+            <p class="fade-in-text">Our vision is to be a global leader in our industry, recognized for our innovation, integrity, and commitment to excellence. We are passionate about making a positive impact on the world through our products and services.</p>
+        </div>
+
+        
+    </section>
+
+    <!-- 3D Button -->
+    <div class="container">
+        <a href="landing page.html" class="btn-3d">Back to main page</a>
+    </div>
+</body>
+</html>

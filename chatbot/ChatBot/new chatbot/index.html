@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embedded Chatbot with Spline</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-container">
+        <h1 class="fade-in-slide-up">Chat With JOBDHUNDO AI</h1>
+
+        <div class="content-panel">
+            <section class="chatbot-panel">
+                <div class="chatbot-header">Gemini Chat</div>
+                <div class="chat-window">
+                    <div id="chatMessages" class="chat-messages" aria-live="polite">
+                        <div class="chat-note">Welcome! Type your question and press Send to get a Gemini response.</div>
+                    </div>
+
+                    <form id="chatForm" class="chat-input-area">
+                        <textarea id="chatInput" placeholder="Ask JOBDHUNDO AI..." rows="3" required></textarea>
+                        <button type="submit">Send</button>
+                    </form>
+
+                    <div class="chat-hint">
+                        Note: Gemini must be called through a secure backend proxy. Configure a server endpoint such as <code>/api/gemini</code>.
+                    </div>
+                </div>
+            </section>
+
+            <section class="model-panel">
+                <div class="model-header">3D Model Preview</div>
+                <div class="iframe-wrapper">
+                    <iframe src="https://my.spline.design/chips-06e1102cb41fc184077bc94fa9767eb6/" allowfullscreen></iframe>
+                </div>
+                <button onclick="goToNextPage()">NEXT</button>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+
+        function addMessage(role, text) {
+            const message = document.createElement('div');
+            message.className = `chat-message ${role}`;
+            message.innerHTML = `<div class="chat-bubble"><span class="message-role">${role === 'user' ? 'You' : 'Gemini'}:</span> ${text}</div>`;
+            chatMessages.appendChild(message);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        chatForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const prompt = chatInput.value.trim();
+            if (!prompt) return;
+
+            addMessage('user', prompt);
+            chatInput.value = '';
+            chatInput.disabled = true;
+
+            try {
+                const response = await fetch('/api/gemini', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ prompt })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server returned ${response.status}`);
+                }
+
+                const data = await response.json();
+                const answer = data.answer || data.output || data.response || 'Gemini returned an empty response.';
+                addMessage('assistant', answer);
+            } catch (error) {
+                addMessage('assistant', 'Unable to reach Gemini. Make sure /api/gemini is configured on your server.');
+                console.error(error);
+            } finally {
+                chatInput.disabled = false;
+                chatInput.focus();
+            }
+        });
+
+        function goToNextPage() {
+            window.location.href = 'roadmap.html';
+        }
+    </script>
+</body>
+</html>
